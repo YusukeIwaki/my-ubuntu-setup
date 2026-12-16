@@ -1,0 +1,6 @@
+{
+  "uuid": "swipe-up-overview@setup.local",
+  "name": "Swipe Up for Overview",
+  "description": "3-finger swipe up opens the window overview even with natural scrolling off (2-finger scroll unchanged).",
+  "shell-version": ["50"]
+}

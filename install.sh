@@ -73,7 +73,7 @@ python3 - <<'PY'
 import ast, subprocess
 cur = subprocess.run(['gsettings','get','org.gnome.shell','enabled-extensions'],capture_output=True,text=True).stdout.strip()
 lst = ast.literal_eval(cur.replace('@as ','')) if cur else []
-want = ['nosleep@setup.local']
+want = ['nosleep@setup.local', 'swipe-up-overview@setup.local']
 if any(w not in lst for w in want):
     lst += [w for w in want if w not in lst]
     subprocess.run(['gsettings','set','org.gnome.shell','enabled-extensions',str(lst)],check=True)

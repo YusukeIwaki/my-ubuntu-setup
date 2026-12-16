@@ -36,6 +36,10 @@
 - 他のトグルは不要
 - 拡張の変更は再ログインしないと反映されない（Wayland）
 
+## トラックパッド
+- ナチュラルスクロールは **OFF のまま**（2本指スクロールの向きは変えたくない）
+- 3本指で**上**にスワイプでウインドウ一覧（アクティビティ）。GNOME はジェスチャーの向きを natural-scroll と連動させるので、自作拡張 `config/gnome-extensions/swipe-up-overview@setup.local` でアクティビティのジェスチャーだけ向きを反転している
+
 ## ハードウェア固有の対処
 - スピーカー: 4スピーカーのうち一部しか鳴らない問題 → `/etc/modprobe.d/matebook-x-audio.conf` に `options snd-hda-intel model=huawei-mbx-stereo`（再起動後に動作確認済み）
 - Fn ロック ON: F1〜F12 は Fn なしで使え、音量・輝度などは Fn を押したときだけ（huawei-wmi の `fn_lock_state=1`、udev ルール `config/system/99-huawei-fn-lock.rules` で起動時に設定）
