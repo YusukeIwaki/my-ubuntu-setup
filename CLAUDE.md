@@ -10,6 +10,7 @@
 - カスタマイズは GNOME の上に足す形で行う（gsettings、小さな自作拡張、CLIツール）
 - 同じ設定を再現できるよう、変更は必ず `install.sh` と `config/` に反映する（`config/` から `~/.config` 等へシンボリックリンク）
 - VS Code は不要
+- Web アプリは Chromebook のように Chrome の PWA として入れる（例: Microsoft Teams）。Chrome のポリシーで強制インストールすると「組織によって管理」と表示されるので使わず、Chrome 上で手動インストールする（install.sh では再現しない）
 
 ## 構成
 - `install.sh` — 何度でも実行可能なセットアップスクリプト（apt、公式リポジトリ追加、設定リンク、gsettings）
