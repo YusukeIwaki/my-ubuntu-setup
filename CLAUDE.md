@@ -17,6 +17,7 @@
 - `config/bashrc` — エイリアス等。**zoxide の初期化は必ず最後**（starship より後。前にあると zoxide が警告を出す）
 
 ## キーボード・日本語入力
+- ランチャーは GNOME 標準（Super 単体）。検索結果は**アプリだけ**にしてある（`search-providers disable-external=true`）。Super+Space への割り当ては不要と言われた
 - キーリピート開始は 250ms（GNOME 既定の半分）
 - 物理配列は JP。**CapsLock → Ctrl**（入れ替えではなくリマップ。`ctrl:nocaps`、GNOME と /etc/default/keyboard の両方）
 - 日本語入力は **ibus-mozc のみ**（入力ソースは `('ibus','mozc-jp')` ひとつ）。fcitx5 は使わない。Google 日本語入力は Linux 版がないので Mozc

@@ -58,6 +58,9 @@ sudo sed -i 's/^XKBOPTIONS=.*/XKBOPTIONS="ctrl:nocaps"/' /etc/default/keyboard
 grep -q '^XKBOPTIONS=' /etc/default/keyboard || echo 'XKBOPTIONS="ctrl:nocaps"' | sudo tee -a /etc/default/keyboard >/dev/null
 sudo setupcon -k 2>/dev/null || true
 
+# Activities search (Super key) lists applications only: no files/calculator/settings-panel results
+gsettings set org.gnome.desktop.search-providers disable-external true
+
 # Key repeat: start after 250ms (GNOME default 500ms)
 gsettings set org.gnome.desktop.peripherals.keyboard delay 250
 
