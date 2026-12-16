@@ -1,5 +1,7 @@
 # Shell additions
 export EDITOR=nvim
+export BUN_INSTALL="$HOME/.bun"
+case ":$PATH:" in *":$BUN_INSTALL/bin:"*) ;; *) PATH="$BUN_INSTALL/bin:$PATH" ;; esac
 alias ls='eza -lh --group-directories-first --icons=never'
 alias lsa='ls -a'
 alias lt='eza --tree --level=2 --long --git'
@@ -9,6 +11,8 @@ alias ff="fzf --preview 'batcat --style=numbers --color=always {}'"
 alias n='nvim'
 alias g='git'
 alias lg='lazygit'
+alias pbcopy='wl-copy'
+alias pbpaste='wl-paste'
 alias ..='cd ..'
 alias ...='cd ../..'
 [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && . /usr/share/doc/fzf/examples/key-bindings.bash

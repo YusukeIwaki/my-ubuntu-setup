@@ -7,9 +7,11 @@ PKGS=(
   # Japanese input (Mozc on IBus, native to GNOME)
   ibus-mozc mozc-utils-gui
   # editors / dev
-  gh sublime-text git neovim
+  gh sublime-text git neovim unzip
   # Claude Desktop (--no-install-recommends below skips QEMU/OVMF, i.e. no Cowork VM)
   claude-desktop
+  # ChatGPT desktop app (Codex lives inside it; ~1.6GB installed)
+  chatgpt
   # terminal tools
   fzf zoxide eza bat ripgrep fd-find btop lazygit starship fastfetch wl-clipboard
   fonts-jetbrains-mono
@@ -40,11 +42,26 @@ if [ ! -f /etc/apt/sources.list.d/claude-desktop.list ]; then
   rm -f "$key"
   echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
 fi
+# ChatGPT / Codex desktop app official repo (https://developers.openai.com/codex/linux/linux-app)
+# OpenAI only ships the key inside the .deb, so a copy is kept in config/system/
+# (fingerprint 3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4). Same paths/content as the package's
+# own postinst, so the package keeps managing the repo afterwards.
+if [ ! -f /etc/apt/sources.list.d/chatgpt.sources ]; then
+  sudo install -m 644 "$DIR/config/system/chatgpt-archive-keyring.gpg" /usr/share/keyrings/chatgpt-archive-keyring.gpg
+  printf '%s\n' '### THIS FILE IS AUTOMATICALLY CONFIGURED ###' '# Remove it to opt out of automatic package updates.' \
+    'X-Repolib-Name: ChatGPT' 'Types: deb' 'URIs: https://persistent.oaistatic.com/codex-app-prod/linux/deb' \
+    'Suites: stable' 'Components: main' "Architectures: $(dpkg --print-architecture)" \
+    'Signed-By: /usr/share/keyrings/chatgpt-archive-keyring.gpg' | sudo tee /etc/apt/sources.list.d/chatgpt.sources >/dev/null
+fi
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
 
 # OpenAI Codex CLI (official installer -> ~/.local/bin)
 command -v codex >/dev/null || curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+# Bun (official installer -> ~/.bun/bin, needs unzip). Always brought to the latest release.
+export BUN_INSTALL="$HOME/.bun" PATH="$HOME/.bun/bin:$PATH"
+if command -v bun >/dev/null; then bun upgrade; else curl -fsSL https://bun.sh/install | bash; fi
 
 # Symlink configs
 link() { mkdir -p "$(dirname "$2")"; [ -e "$2" ] && [ ! -L "$2" ] && mv "$2" "$2.bak"; ln -sfn "$1" "$2"; }
@@ -108,3 +125,6 @@ fi
 echo "Done. Log out and log back in (GNOME) to apply input method and the No Sleep toggle."
 echo "Manual step: to let Claude Desktop / Claude Code drive Chrome, install the \"Claude in Chrome\" extension"
 echo "  from the Chrome Web Store (https://claude.ai/chrome) and sign in with the same account as Claude Desktop."
+echo "Manual step: to let Codex (ChatGPT app) drive Chrome, open ChatGPT > Settings > Computer Use, pick Chrome"
+echo "  (installs the plugin + native host), then install the \"ChatGPT\" extension it links to:"
+echo "  https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg"
