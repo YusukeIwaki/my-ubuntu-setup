@@ -81,4 +81,11 @@ if [ "$(cat /sys/class/dmi/id/product_name 2>/dev/null)" = "HUAWEI MateBook X" ]
   echo 'options snd-hda-intel model=huawei-mbx-stereo' | sudo tee /etc/modprobe.d/matebook-x-audio.conf >/dev/null
 fi
 
+# HUAWEI laptops: Fn lock on (F1-F12 without Fn; volume/brightness need Fn)
+if [ -e /sys/devices/platform/huawei-wmi/fn_lock_state ]; then
+  sudo install -m 644 "$DIR/config/system/99-huawei-fn-lock.rules" /etc/udev/rules.d/
+  sudo udevadm control --reload
+  echo 1 | sudo tee /sys/devices/platform/huawei-wmi/fn_lock_state >/dev/null
+fi
+
 echo "Done. Log out and log back in (GNOME) to apply input method and the No Sleep toggle."

@@ -36,4 +36,5 @@
 
 ## ハードウェア固有の対処
 - スピーカー: 4スピーカーのうち一部しか鳴らない問題 → `/etc/modprobe.d/matebook-x-audio.conf` に `options snd-hda-intel model=huawei-mbx-stereo`（再起動後に動作確認済み）
+- Fn ロック ON: F1〜F12 は Fn なしで使え、音量・輝度などは Fn を押したときだけ（huawei-wmi の `fn_lock_state=1`、udev ルール `config/system/99-huawei-fn-lock.rules` で起動時に設定）
 - Wi-Fi（Intel 8265）: 問題なし。省電力は ON のまま

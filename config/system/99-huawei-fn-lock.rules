@@ -1,0 +1,2 @@
+# HUAWEI MateBook: F1-F12 by default, media/volume keys only with Fn
+ACTION=="add|change", SUBSYSTEM=="platform", KERNEL=="huawei-wmi", ATTR{fn_lock_state}="1"
