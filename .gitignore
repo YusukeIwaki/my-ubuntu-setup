@@ -1,0 +1,15 @@
+# Generated from config/mozc/keymap.tsv by build-config.py (install.sh rebuilds it)
+config/mozc/config1.db
+
+# Backups / caches / editor leftovers
+*.bak
+*.swp
+*~
+__pycache__/
+config/nvim/lazy-lock.json
+config/nvim/.netrwhist
+
+# Secrets should never live here
+.env
+*.key
+*.pem

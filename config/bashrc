@@ -1,0 +1,17 @@
+# Shell additions
+export EDITOR=nvim
+alias ls='eza -lh --group-directories-first --icons=never'
+alias lsa='ls -a'
+alias lt='eza --tree --level=2 --long --git'
+alias bat='batcat'
+alias fd='fdfind'
+alias ff="fzf --preview 'batcat --style=numbers --color=always {}'"
+alias n='nvim'
+alias g='git'
+alias lg='lazygit'
+alias ..='cd ..'
+alias ...='cd ../..'
+[ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && . /usr/share/doc/fzf/examples/key-bindings.bash
+command -v starship >/dev/null && eval "$(starship init bash)"
+# zoxide must be initialized last (after starship)
+command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"

@@ -1,0 +1,6 @@
+{
+  "uuid": "nosleep@setup.local",
+  "name": "No Sleep Toggle",
+  "description": "Top-bar toggle that disables screen lock, blanking and suspend (including lid close).",
+  "shell-version": ["50"]
+}
