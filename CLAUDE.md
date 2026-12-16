@@ -14,7 +14,8 @@
 
 ## 構成
 - `install.sh` — 何度でも実行可能なセットアップスクリプト（apt、公式リポジトリ追加、設定リンク、gsettings）
-- 入れるもの: `gh`（GitHub 公式 apt リポジトリ）、`codex`（`curl -fsSL https://chatgpt.com/codex/install.sh | sh` を使う。npm は使わない）、Sublime Text（公式 apt リポジトリ）、neovim（プラグインなしの最小設定）、fzf / zoxide / eza / bat / ripgrep / fd / btop / lazygit / starship / fastfetch / wl-clipboard
+- 入れるもの: `gh`（GitHub 公式 apt リポジトリ）、`codex`（`curl -fsSL https://chatgpt.com/codex/install.sh | sh` を使う。npm は使わない）、Sublime Text（公式 apt リポジトリ）、Claude Desktop（公式 apt リポジトリ `downloads.claude.ai/claude-desktop`、鍵の指紋を検証してから登録。`--no-install-recommends` なので Cowork 用の QEMU/OVMF は入れていない）、neovim（プラグインなしの最小設定）、fzf / zoxide / eza / bat / ripgrep / fd / btop / lazygit / starship / fastfetch / wl-clipboard
+- Claude から Chrome を操作するには Chrome 拡張「Claude in Chrome」を手動で入れて同じアカウントでサインインする（install.sh では再現せず、最後に案内を表示するだけ）
 - `config/bashrc` — エイリアス等。**zoxide の初期化は必ず最後**（starship より後。前にあると zoxide が警告を出す）
 
 ## キーボード・日本語入力

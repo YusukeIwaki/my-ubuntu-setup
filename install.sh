@@ -8,6 +8,8 @@ PKGS=(
   ibus-mozc mozc-utils-gui
   # editors / dev
   gh sublime-text git neovim
+  # Claude Desktop (--no-install-recommends below skips QEMU/OVMF, i.e. no Cowork VM)
+  claude-desktop
   # terminal tools
   fzf zoxide eza bat ripgrep fd-find btop lazygit starship fastfetch wl-clipboard
   fonts-jetbrains-mono
@@ -25,6 +27,18 @@ if [ ! -f /etc/apt/sources.list.d/sublime-text.sources ]; then
   sudo mkdir -p -m 755 /etc/apt/keyrings
   curl -fsSL https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc >/dev/null
   printf 'Types: deb\nURIs: https://download.sublimetext.com/\nSuites: apt/stable/\nSigned-By: /etc/apt/keyrings/sublimehq-pub.asc\n' | sudo tee /etc/apt/sources.list.d/sublime-text.sources >/dev/null
+fi
+# Claude Desktop official repo (https://code.claude.com/docs/ja/desktop-linux)
+if [ ! -f /etc/apt/sources.list.d/claude-desktop.list ]; then
+  key="$(mktemp)"
+  curl -fsSLo "$key" https://downloads.claude.ai/claude-desktop/key.asc
+  fpr="$(gpg --show-keys --with-colons "$key" | awk -F: '$1=="pub"{p=1} p&&$1=="fpr"{print $10; p=0}')"
+  if [ "$fpr" != "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE" ]; then
+    echo "Claude Desktop signing key fingerprint mismatch: $fpr" >&2; rm -f "$key"; exit 1
+  fi
+  sudo install -m 644 "$key" /usr/share/keyrings/claude-desktop-archive-keyring.asc
+  rm -f "$key"
+  echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
 fi
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
@@ -92,3 +106,5 @@ if [ -e /sys/devices/platform/huawei-wmi/fn_lock_state ]; then
 fi
 
 echo "Done. Log out and log back in (GNOME) to apply input method and the No Sleep toggle."
+echo "Manual step: to let Claude Desktop / Claude Code drive Chrome, install the \"Claude in Chrome\" extension"
+echo "  from the Chrome Web Store (https://claude.ai/chrome) and sign in with the same account as Claude Desktop."
