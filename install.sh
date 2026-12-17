@@ -12,6 +12,8 @@ PKGS=(
   claude-desktop
   # ChatGPT desktop app (Codex lives inside it; ~1.6GB installed)
   chatgpt
+  # terminal: Ghostty instead of Ptyxis (Shift+Enter newline in Claude Code / Codex)
+  ghostty
   # terminal tools
   fzf zoxide eza bat ripgrep fd-find btop lazygit starship fastfetch wl-clipboard
   fonts-jetbrains-mono
@@ -55,6 +57,9 @@ if [ ! -f /etc/apt/sources.list.d/chatgpt.sources ]; then
 fi
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
+# Drop Ubuntu's default terminal. apport-gtk depends on "gnome-terminal | x-terminal-emulator"
+# and would pull gnome-terminal back in, so it goes too (apport itself stays).
+sudo apt-get remove -y ptyxis apport-gtk
 
 # OpenAI Codex CLI (official installer -> ~/.local/bin)
 command -v codex >/dev/null || curl -fsSL https://chatgpt.com/codex/install.sh | sh
@@ -68,6 +73,8 @@ link() { mkdir -p "$(dirname "$2")"; [ -e "$2" ] && [ ! -L "$2" ] && mv "$2" "$2
 link "$DIR/config/nvim" "$HOME/.config/nvim"
 link "$DIR/config/fontconfig" "$HOME/.config/fontconfig"   # JP glyphs for 、。
 link "$DIR/config/starship.toml" "$HOME/.config/starship.toml"
+link "$DIR/config/ghostty" "$HOME/.config/ghostty"
+link "$DIR/config/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"   # Ctrl+Alt+T -> Ghostty
 link "$DIR/config/mozc-ibus_config.textproto" "$HOME/.config/mozc/ibus_config.textproto"
 grep -q 'setup/config/bashrc' "$HOME/.bashrc" || echo '[ -f "$HOME/setup/config/bashrc" ] && . "$HOME/setup/config/bashrc"' >> "$HOME/.bashrc"
 
@@ -91,6 +98,17 @@ sudo setupcon -k 2>/dev/null || true
 
 # Activities search (Super key) lists applications only: no files/calculator/settings-panel results
 gsettings set org.gnome.desktop.search-providers disable-external true
+
+# Dock: Ghostty in place of Ptyxis
+python3 - <<'PY'
+import ast, subprocess
+cur = subprocess.run(['gsettings','get','org.gnome.shell','favorite-apps'],capture_output=True,text=True).stdout.strip()
+lst = ast.literal_eval(cur.replace('@as ','')) if cur else []
+g = 'com.mitchellh.ghostty.desktop'
+new = [g if a == 'org.gnome.Ptyxis.desktop' else a for a in lst]
+if g not in new: new.append(g)
+if new != lst: subprocess.run(['gsettings','set','org.gnome.shell','favorite-apps',str(new)],check=True)
+PY
 
 # Key repeat: start after 250ms (GNOME default 500ms)
 gsettings set org.gnome.desktop.peripherals.keyboard delay 250

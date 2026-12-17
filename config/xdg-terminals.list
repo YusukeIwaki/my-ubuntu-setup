@@ -1,0 +1,2 @@
+# Terminal used by xdg-terminal-exec (Ctrl+Alt+T, "Run in terminal" .desktop apps)
+com.mitchellh.ghostty.desktop

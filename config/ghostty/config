@@ -1,0 +1,4 @@
+# Ghostty: replaces Ptyxis. Supports the kitty keyboard protocol, so Shift+Enter
+# inserts a newline in Claude Code / Codex (VTE-based terminals send plain Enter).
+# Follow GNOME's light/dark setting, like Ptyxis did.
+theme = light:Adwaita,dark:Adwaita Dark
