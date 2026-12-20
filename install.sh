@@ -17,6 +17,8 @@ PKGS=(
   # terminal tools
   fzf zoxide eza bat ripgrep fd-find btop lazygit starship fastfetch wl-clipboard
   fonts-jetbrains-mono
+  # Docker (Ubuntu packages) + compose/buildx plugins
+  docker.io docker-compose-v2 docker-buildx
 )
 
 # GitHub CLI official repo
@@ -60,6 +62,12 @@ sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
 # Drop Ubuntu's default terminal. apport-gtk depends on "gnome-terminal | x-terminal-emulator"
 # and would pull gnome-terminal back in, so it goes too (apport itself stays).
 sudo apt-get remove -y ptyxis apport-gtk
+
+# Docker without sudo: join the docker group (takes effect after re-login).
+# Low-power: no always-on daemon; docker.socket starts dockerd on the first docker command.
+sudo usermod -aG docker "$USER"
+sudo systemctl disable --now docker.service containerd.service 2>/dev/null || true
+sudo systemctl enable --now docker.socket
 
 # OpenAI Codex CLI (official installer -> ~/.local/bin)
 command -v codex >/dev/null || curl -fsSL https://chatgpt.com/codex/install.sh | sh
@@ -141,7 +149,7 @@ if [ -e /sys/devices/platform/huawei-wmi/fn_lock_state ]; then
   echo 1 | sudo tee /sys/devices/platform/huawei-wmi/fn_lock_state >/dev/null
 fi
 
-echo "Done. Log out and log back in (GNOME) to apply input method and the No Sleep toggle."
+echo "Done. Log out and log back in (GNOME) to apply input method, the No Sleep toggle and docker group."
 echo "Manual step: to let Claude Desktop / Claude Code drive Chrome, install the \"Claude in Chrome\" extension"
 echo "  from the Chrome Web Store (https://claude.ai/chrome) and sign in with the same account as Claude Desktop."
 echo "Manual step: to let Codex (ChatGPT app) drive Chrome, open ChatGPT > Settings > Computer Use, pick Chrome"
