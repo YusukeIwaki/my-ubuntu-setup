@@ -75,6 +75,7 @@ link "$DIR/config/fontconfig" "$HOME/.config/fontconfig"   # JP glyphs for ã€ã€
 link "$DIR/config/starship.toml" "$HOME/.config/starship.toml"
 link "$DIR/config/ghostty" "$HOME/.config/ghostty"
 link "$DIR/config/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"   # Ctrl+Alt+T -> Ghostty
+link "$DIR/config/git/config" "$HOME/.config/git/config"   # git aliases (git graph)
 link "$DIR/config/mozc-ibus_config.textproto" "$HOME/.config/mozc/ibus_config.textproto"
 grep -q 'setup/config/bashrc' "$HOME/.bashrc" || echo '[ -f "$HOME/setup/config/bashrc" ] && . "$HOME/setup/config/bashrc"' >> "$HOME/.bashrc"
 
