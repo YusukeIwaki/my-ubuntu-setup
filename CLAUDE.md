@@ -22,6 +22,7 @@
   - `apport-gtk` は `gnome-terminal | x-terminal-emulator` に依存しており、Ptyxis だけ消すと gnome-terminal が入ってくるので一緒に削除している（apport 本体は残す）
   - 設定は `config/ghostty/config`（GNOME がライトでも常にダーク = Adwaita Dark）。Ctrl+Alt+T 等は `xdg-terminal-exec` 経由なので `config/xdg-terminals.list` で Ghostty を指定。ドックの Ptyxis も Ghostty に置き換え
 - `config/git/config` → `~/.config/git/config`（git のエイリアス。`git graph` = `log --graph --oneline --decorate`。全ブランチは `git graph --all`）。`~/.gitconfig` は gh の認証設定が書き込むので管理しない
+- ログイン画面・ロック画面のユーザーアイコンは `config/YusukeIwaki.png`。AccountsService の D-Bus `SetIconFile` で設定する（sudo 不要。`/var/lib/AccountsService/icons/<ユーザー名>` にコピーされるので、画像を差し替えたら install.sh を再実行）
 - `config/bashrc` — エイリアス等。**zoxide の初期化は必ず最後**（starship より後。前にあると zoxide が警告を出す）
 
 ## キーボード・日本語入力

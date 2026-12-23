@@ -137,6 +137,10 @@ if any(w not in lst for w in want):
     subprocess.run(['gsettings','set','org.gnome.shell','enabled-extensions',str(lst)],check=True)
 PY
 
+# User icon on the login / lock screen (AccountsService copies it to /var/lib/AccountsService/icons/)
+busctl --system call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$(id -u)" \
+  org.freedesktop.Accounts.User SetIconFile s "$DIR/config/YusukeIwaki.png" >/dev/null
+
 # HUAWEI MateBook X (2017): enable all 4 speakers (kernel quirk not auto-applied)
 if [ "$(cat /sys/class/dmi/id/product_name 2>/dev/null)" = "HUAWEI MateBook X" ]; then
   echo 'options snd-hda-intel model=huawei-mbx-stereo' | sudo tee /etc/modprobe.d/matebook-x-audio.conf >/dev/null
