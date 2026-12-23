@@ -52,3 +52,9 @@
 - スピーカー: 4スピーカーのうち一部しか鳴らない問題 → `/etc/modprobe.d/matebook-x-audio.conf` に `options snd-hda-intel model=huawei-mbx-stereo`（再起動後に動作確認済み）
 - Fn ロック ON: F1〜F12 は Fn なしで使え、音量・輝度などは Fn を押したときだけ（huawei-wmi の `fn_lock_state=1`、udev ルール `config/system/99-huawei-fn-lock.rules` で起動時に設定）
 - Wi-Fi（Intel 8265）: 問題なし。省電力は ON のまま
+
+## 起動時間
+- 内訳（2026-12 計測、`systemd-analyze`）: firmware 1.5s + loader 4.8s + kernel 0.8s + initrd ~3s（表示上は29sだが大半は LUKS パスワード入力待ち）+ userspace ~12s。ログイン後デスクトップ表示まで約3.5s
+- **kdump-tools を削除**（`crashkernel=` で RAM 512MB を予約し、起動のクリティカルパスに 1.3s 乗っていた）
+- **snap を全削除**（App Center・firmware-updater は不要と確認済み）。起動時の約15個の loop マウントと snapd 系サービスがなくなる。`firefox` は snap への移行用ダミー deb なので一緒に削除（ブラウザは Chrome）。`config/system/no-snap.pref`（→ `/etc/apt/preferences.d/`）で snapd を apt から再導入させない。今後 snap でしか配布されないアプリは入れない方針
+- 試して見送ったもの: dracut の hostonly 化（initrd が 45→41MB と1割しか縮まず効果が薄い。フォールバックの initrd もないので不要なリスクは取らない）、LUKS の argon2id のコスト削減（解錠 ~1.2s だが安全性とのトレードオフなのでそのまま）

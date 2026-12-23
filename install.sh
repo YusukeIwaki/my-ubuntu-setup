@@ -62,6 +62,21 @@ sudo apt-get install -y --no-install-recommends "${PKGS[@]}"
 # Drop Ubuntu's default terminal. apport-gtk depends on "gnome-terminal | x-terminal-emulator"
 # and would pull gnome-terminal back in, so it goes too (apport itself stays).
 sudo apt-get remove -y ptyxis apport-gtk
+# Faster boot + 512MB RAM back: drop kdump (crash-dump capture). It reserved memory via
+# crashkernel= and sat on the boot critical path (~1.3s). Only recommended by ubuntu-desktop.
+if dpkg -l kdump-tools 2>/dev/null | grep -q '^ii'; then
+  sudo apt-get purge -y kdump-tools makedumpfile crash kexec-tools libc6-dbg
+  sudo update-grub
+fi
+# No snaps (App Center / firmware-updater not wanted): ~15 loop mounts and snapd services at boot.
+# firefox is only the snap transitional deb (browser is Chrome). Pin keeps apt from pulling snapd back.
+if command -v snap >/dev/null; then
+  for s in $(snap list 2>/dev/null | awk 'NR>1 && $NF!="base" && $NF!="snapd" {print $1}'); do sudo snap remove --purge "$s"; done
+  for s in $(snap list 2>/dev/null | awk 'NR>1 && $NF=="base" {print $1}'); do sudo snap remove --purge "$s"; done
+  sudo apt-get purge -y snapd firefox
+  rm -rf "$HOME/snap"
+fi
+sudo install -m 644 "$DIR/config/system/no-snap.pref" /etc/apt/preferences.d/no-snap.pref
 
 # Docker without sudo: join the docker group (takes effect after re-login).
 # Low-power: no always-on daemon; docker.socket starts dockerd on the first docker command.

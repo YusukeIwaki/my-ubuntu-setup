@@ -1,0 +1,4 @@
+# Keep snapd (and anything pulling it in) off this machine.
+Package: snapd
+Pin: release a=*
+Pin-Priority: -10
